@@ -3,362 +3,374 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Juan Carlos Ferrer Echeverria | Software Engineer</title>
+    <title>Juan Carlos Ferrer Echeverria | Full-Stack & Integrations Engineer</title>
+    <meta name="description" content="Full-Stack Software & Integrations Engineer. TypeScript, React, Node.js, PostgreSQL, Supabase and LLM workflows.">
+    <meta name="color-scheme" content="light dark">
+    <!-- Aplica el tema guardado antes de pintar la página (evita el parpadeo) -->
+    <script>
+        (function () {
+            document.documentElement.classList.add('js');
+            try {
+                var t = localStorage.getItem('theme');
+                if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="stylesheet" href="theme.css">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="animations.css">
-    <link rel="stylesheet" href="theme.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
-    <header>
-        <nav>
-            <div class="logo">Juan Ferrer</div>
-            <div class="theme-switch-wrapper">
-                <label class="theme-switch" for="checkbox">
-                    <input type="checkbox" id="checkbox" />
-                    <div class="slider">
-                        <span class="sun"><i class="fas fa-sun"></i></span>
-                        <span class="moon"><i class="fas fa-moon"></i></span>
-                    </div>
-                </label>
-            </div>
+    <!-- Fondo: manchas de color que se mueven despacio detrás del vidrio -->
+    <div class="backdrop" aria-hidden="true">
+        <span class="blob blob-1"></span>
+        <span class="blob blob-2"></span>
+    </div>
+
+    <header class="site-header">
+        <nav class="glass nav-bar">
+            <a href="#home" class="logo">Juan Ferrer</a>
             <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#education">Education</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
-            <div class="burger">
-                <div class="line1"></div>
-                <div class="line2"></div>
-                <div class="line3"></div>
+            <div class="nav-actions">
+                <button class="lang-toggle glass-button" type="button" aria-label="Cambiar a español">
+                    <span class="lang-label">ES</span>
+                </button>
+                <button class="theme-toggle glass-button" type="button" aria-label="Switch light/dark mode">
+                    <i class="fas fa-moon icon-moon"></i>
+                    <i class="fas fa-sun icon-sun"></i>
+                </button>
+                <button class="burger glass-button" type="button" aria-label="Open menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
             </div>
         </nav>
     </header>
 
     <main>
-        <!-- Hero Section -->
+        <!-- Hero -->
         <section id="home" class="hero">
-            <div class="hero-content">
-                <h1 class="fade-in">Juan Carlos Ferrer Echeverria</h1>
-                <h2 class="slide-in">Fullstack Developer</h2>
-                <p class="fade-in-delay">Software Engineer with experience developing webpages, mobile applications, technical support and strong customer managing.</p>
+            <div class="glass hero-card reveal">
+                <p class="eyebrow">Mexico · Bilingual (Spanish / English)</p>
+                <h1>Juan Carlos Ferrer Echeverria</h1>
+                <h2>Full-Stack Software &amp; Integrations Engineer</h2>
+                <p class="hero-text">
+                    I build end-to-end web and mobile products, REST APIs and enterprise integrations with
+                    TypeScript, React, Node.js and PostgreSQL, and I automate complex workflows with LLMs and AI agents.
+                </p>
                 <div class="cta-buttons">
-                    <a href="#contact" class="btn primary-btn">Get In Touch</a>
-                    <a href="#experience" class="btn secondary-btn">View My Work</a>
+                    <a href="#contact" class="btn btn-primary">Get in touch</a>
+                    <a href="#experience" class="btn btn-glass">View my work</a>
+                    <a href="JuanFerrer_FullStackDeveloper_December2_EN.pdf" class="btn btn-glass" target="_blank" rel="noopener">
+                        <i class="fas fa-file-arrow-down"></i> Download CV
+                    </a>
                 </div>
             </div>
         </section>
 
-        <!-- About Section -->
-        <section id="about" class="about">
-            <h2 class="section-title">About Me</h2>
-            <div class="about-content">
-                <div class="about-text reveal">
-                    <p>
-                        Software Engineer with proficient experience in Full-Stack Development, technical support, and customer/stakeholder management across multiple worldwide industries. 
-                    </p>
-                    <p>
-                        Strong background in complex technical troubleshooting, identity integrations, customer experience, and project planning. 
-                    </p>
-                    </p>
-                    <p>
-                        Stands out in skills like cross-functional collaboration, critical thinking, effective communication, and working with multidisciplinary, multicultural teams.
-                    </p>
+        <!-- About -->
+        <section id="about">
+            <h2 class="section-title">About me</h2>
+            <div class="glass card about-card reveal">
+                <p>
+                    Full-Stack Software &amp; Integrations Engineer with experience building end-to-end web and mobile products,
+                    REST APIs and SQL database architectures, alongside direct enterprise technical implementation,
+                    technical support and customer and stakeholder management.
+                </p>
+                <p>
+                    Skilled in TypeScript, React, Node.js, PostgreSQL and AI agent workflows to automate complex business
+                    processes and ship scalable integrations. A bilingual builder comfortable working directly with
+                    stakeholders from discovery to production.
+                </p>
+                <div class="stats">
+                    <div class="stat"><span class="stat-num">5</span><span class="stat-label">companies since my first internship</span></div>
+                    <div class="stat"><span class="stat-num">40%</span><span class="stat-label">faster purchase-order approvals at Forvia</span></div>
+                    <div class="stat"><span class="stat-num">3.8</span><span class="stat-label">GPA, B.S. Computer Science</span></div>
                 </div>
             </div>
         </section>
 
-        <!-- Experience Section -->
-        <section id="experience" class="experience">
-            <h2 class="section-title">Work Experience</h2>
+        <!-- Experience -->
+        <section id="experience">
+            <h2 class="section-title">Work experience</h2>
             <div class="timeline">
-                <div class="timeline-item reveal">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h3>Associate Developer Support Engineer</h3>
-                        <h4>Okta</h4>
-                        <p class="timeline-date">Oct 2024 - Aug 2025</p>
-                        <p>
-                            Served as an Associate Developer Support Engineer, managing end-to-end support for enterprise developers integrating 
-                            Okta identity solutions. Reported to the Senior Developer Support Manager.
-                        </p>
-                        <ul>
-                            <li>Managed and resolved technical customer support cases for customer´s developers efficiently using Salesforce.</li>
-                            <li>Troubleshot SAML 2.0, OIDC, REST APIs, and Okta SDKs, providing code-level guidance and configuration support.</li>
-                            <li>Analyzed HAR files and Splunk event logs to perform deep-dive root-cause analysis on authentication and network issues.</li>
-                            <li>Utilized Claude AI to optimize workflow efficiency for issue replication, test-case generation, and technical troubleshooting.</li>
-                            <li>Created and maintained technical documentation and KB guides to streamline developer onboarding and lower resolution times.</li>
-                        </ul>
-                    </div>
-                </div>
+                <article class="glass card timeline-item reveal">
+                    <header class="item-head">
+                        <div>
+                            <h3>Associate Developer Support Engineer</h3>
+                            <p class="org">Okta · Mexico</p>
+                        </div>
+                        <span class="date-pill">Sep 2025 – Sep 2026</span>
+                    </header>
+                    <p>
+                        Partnered directly with enterprise engineering teams to integrate and deploy Okta identity
+                        architectures. Reported to the Senior Developer Support Manager.
+                    </p>
+                    <ul>
+                        <li>Managed customers' developer issues efficiently through technical support cases in Salesforce.</li>
+                        <li>Troubleshot OIDC, REST APIs and SDK integrations (JavaScript/Node.js), delivering code-level guidance and architectural best practices.</li>
+                        <li>Performed root-cause analysis on network latency, payload and API issues using HAR files, browser dev tools and Splunk logs.</li>
+                        <li>Built full-stack reproduction apps, custom scripts and AI-assisted diagnostic workflows (Claude AI) to isolate production bottlenecks and accelerate customer go-lives.</li>
+                        <li>Created and maintained technical documentation and KB guides to streamline developer onboarding and lower resolution times.</li>
+                    </ul>
+                </article>
 
-                <div class="timeline-item reveal">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h3>Associate Support Product Analyst</h3>
-                        <h4>Ellucian</h4>
-                        <p class="timeline-date">Sep 2024 - May 2025</p>
-                        <p>
-                            Served as an Early-Stage Product Support Analyst at a global educational IT solutions provider, where I provided
-                            technical assistance to SaaS platforms for universities worldwide, where I reported to the Product Support Manager:
-                        </p>
-                        <ul>
-                            <li>Managed customer support cases with ServiceNow.</li>
-                            <li>Offered expert guidance on front-end platform functionality.</li>
-                            <li>Administrated databases on MySQL and Oracle DB relational databases On-premises and AWS or OCI hosted.</li>
-                            <li>Supported Linux and Windows servers, including console commands, troubleshooting, health checks, and log analysis.</li>
-                        </ul>
-                    </div>
-                </div>
-                
-                <div class="timeline-item reveal">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h3>Web development and monitoring trainee</h3>
-                        <h4>Forvia</h4>
-                        <p class="timeline-date">Feb - Ago 2024</p>
-                        <p>
-                            Actively participated as a Web Development Intern at a global automotive supplier. Reported to the AOS Team Leader:
-                        </p>
-                        <ul>
-                            <li>Developed multiple views and backend logic using HTML5, CSS3, JavaScript, PHP, and MySQL for a purchasing management platform, which helped to reduce purchase order approval time by 40% in 2 months.</li>
-                            <li>Refactored a worldwide monitoring platform:</li>
-                            <ul>
-                                <li>Created the functional mockup with Figma following Design Thinking methodology.</li>
-                                <li>Developed new frontend features with bug fixes using HTML, CSS, JavaScript.</li>
-                                <li>Refactored backend models with PHP, including documentation.</li>
-                            </ul>
-                            <li>Managed alerts on ServiceNow for on-premises and cloud-hosted systems, including production line stoppages, server administration, and inventory management.</li>
-                        </ul>
-                    </div>
-                </div>
-                
-                <div class="timeline-item reveal">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h3>Web development intern</h3>
-                        <h4>Club Puebla F.C.</h4>
-                        <p class="timeline-date">Aug 2023 - Jan 2024</p>
-                        <p>
-                            Participated in an internship program with a first division soccer team. Reported to the Development Project Manager:
-                        </p>
-                        <ul>
-                            <li>Managed to change the stadium's access system from Material UI to Bootstrap 5 in REACT.</li>
-                            <li>Implemented view's internal logic with JavaScript</li>
-                        </ul>
-                    </div>
-                </div>
+                <article class="glass card timeline-item reveal">
+                    <header class="item-head">
+                        <div>
+                            <h3>Associate Product Support Analyst</h3>
+                            <p class="org">Ellucian · Mexico · Full time</p>
+                        </div>
+                        <span class="date-pill">Sep 2024 – May 2025</span>
+                    </header>
+                    <p>
+                        Provided technical assistance for SaaS platforms used by universities worldwide at a global
+                        education IT provider. Reported to the Product Support Manager.
+                    </p>
+                    <ul>
+                        <li>Managed customer support cases with ServiceNow.</li>
+                        <li>Offered expert guidance on front-end platform functionality.</li>
+                        <li>Administered, queried and troubleshot MySQL and Oracle relational databases across on-premises, AWS and OCI environments, ensuring data integrity for enterprise SaaS platforms.</li>
+                        <li>Supported Linux and Windows servers, including console commands, troubleshooting, health checks and log analysis.</li>
+                    </ul>
+                </article>
+
+                <article class="glass card timeline-item reveal">
+                    <header class="item-head">
+                        <div>
+                            <h3>Web Development &amp; Monitoring Trainee</h3>
+                            <p class="org">Forvia · Mexico</p>
+                        </div>
+                        <span class="date-pill">Feb – Aug 2024</span>
+                    </header>
+                    <p>
+                        Delivered full-stack software and monitoring solutions at a global automotive supplier.
+                        Reported to the AOS Team Leader.
+                    </p>
+                    <ul>
+                        <li>Engineered 9 web views and backend services (PHP, MySQL and JavaScript) for a purchasing platform, cutting purchase-order approval time by 40% in 2 months.</li>
+                        <li>Redesigned and refactored a global monitoring system: UI mockups in Figma (Design Thinking), front-end bug fixes (HTML/CSS/JS) and optimized backend PHP models.</li>
+                        <li>Managed critical ServiceNow alerts across cloud and on-premises infrastructure, mitigating production-line stoppages and assisting with server and inventory administration.</li>
+                    </ul>
+                </article>
+
+                <article class="glass card timeline-item reveal">
+                    <header class="item-head">
+                        <div>
+                            <h3>Web Development Intern</h3>
+                            <p class="org">Club Puebla F.C. · Mexico</p>
+                        </div>
+                        <span class="date-pill">Aug 2023 – Jan 2024</span>
+                    </header>
+                    <p>Internship with a first-division soccer team. Reported to the Development Project Manager.</p>
+                    <ul>
+                        <li>Migrated the stadium's access system from Material UI to Bootstrap 5 in React.</li>
+                        <li>Implemented the views' internal logic with JavaScript.</li>
+                    </ul>
+                </article>
+
+                <article class="glass card timeline-item reveal">
+                    <header class="item-head">
+                        <div>
+                            <h3>Web Development Intern</h3>
+                            <p class="org">Abantu Talent · Puebla, Mexico</p>
+                        </div>
+                        <span class="date-pill">Aug 2022 – May 2023</span>
+                    </header>
+                    <p>Web development intern at a human resources management and organizational consulting company.</p>
+                    <ul>
+                        <li>Developed a first-contact interview chatbot that records and processes candidates' answers for an easier profile review process.</li>
+                        <li>Built the user views with Django, HTML, CSS and JavaScript, resulting in 10 different screens.</li>
+                        <li>Worked closely on the project's PostgreSQL database: model creation, testing and migrations.</li>
+                    </ul>
+                </article>
             </div>
         </section>
 
-        <!-- Skills Section -->
-        <section id="skills" class="skills">
+        <!-- Projects -->
+        <section id="projects">
+            <h2 class="section-title">Projects</h2>
+            <div class="grid-2">
+                <article class="glass card project reveal">
+                    <header class="item-head">
+                        <div>
+                            <h3>Oficio</h3>
+                            <p class="org">Personal project · Full-stack mobile marketplace</p>
+                        </div>
+                        <span class="date-pill">Sep – Nov 2026</span>
+                    </header>
+                    <p>
+                        An end-to-end mobile home-services marketplace built with React Native (Expo/TypeScript) and
+                        Supabase (PostgreSQL) to deepen my skills in full-stack development, real-time systems and LLM integration.
+                    </p>
+                    <ul>
+                        <li>Real-time chat and live status updates over WebSockets (Supabase Realtime).</li>
+                        <li>PostgreSQL schema with row-level security, PostGIS search and a Node.js REST API.</li>
+                        <li>Semantic search with Voyage AI embeddings and pgvector.</li>
+                        <li>LLM assistant (Claude API) with schema-validated, structured outputs.</li>
+                        <li>CI in GitHub Actions with automated tests and mocked AI APIs.</li>
+                    </ul>
+                    <ul class="chips">
+                        <li>React Native</li><li>TypeScript</li><li>Supabase</li><li>pgvector</li><li>Claude API</li><li>GitHub Actions</li>
+                    </ul>
+                </article>
+
+                <article class="glass card project reveal">
+                    <header class="item-head">
+                        <div>
+                            <h3>Mi Camión</h3>
+                            <p class="org">College project · Mobile App Development · Colombia</p>
+                        </div>
+                        <span class="date-pill">Aug – Dec 2023</span>
+                    </header>
+                    <p>
+                        A full-stack mobile platform built with Kotlin and Django to connect distribution companies with
+                        cargo carriers in Colombia, onboarding 10 independent carriers and 2 enterprise companies.
+                    </p>
+                    <ul>
+                        <li>Designed, tested and integrated REST APIs with Postman for mobile-to-backend communication.</li>
+                        <li>Configured and deployed the database architecture on Google Firebase.</li>
+                        <li>Documented the project in the GitHub repository wiki.</li>
+                    </ul>
+                    <ul class="chips">
+                        <li>Kotlin</li><li>Django</li><li>REST APIs</li><li>Firebase</li><li>Postman</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section id="skills">
             <h2 class="section-title">Skills</h2>
-            <div class="skills-container">
-                <div class="skill-category reveal">
-                    <h3>Coding Languages</h3>
-                    <div class="skill-items">
-                        <div class="skill-item">
-                            <div class="skill-name">Javascript</div>
-                            <div class="skill-bar">
-                                <div class="skill-level" style="width: 90%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-name">Python</div>
-                            <div class="skill-bar">
-                                <div class="skill-level" style="width: 90%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-name">C++</div>
-                            <div class="skill-bar">
-                                <div class="skill-level" style="width: 70%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-name">Typescript</div>
-                            <div class="skill-bar">
-                                <div class="skill-level" style="width: 60%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-name">Java</div>
-                            <div class="skill-bar">
-                                <div class="skill-level" style="width: 40%"></div>
-                            </div>
-                        </div>
-                    </div>
+            <div class="grid-2">
+                <div class="glass card skill-group reveal">
+                    <h3><i class="fas fa-code"></i> Languages &amp; Frameworks</h3>
+                    <ul class="chips">
+                        <li>TypeScript</li><li>JavaScript</li><li>Python</li><li>Node.js</li><li>React</li>
+                        <li>React Native</li><li>SQL</li><li>Django</li><li>C++</li>
+                    </ul>
                 </div>
-                
-                <div class="skill-category reveal">
-                    <h3>Frameworks</h3>
-                    <div class="skill-items">
-                        <div class="skill-item">
-                            <div class="skill-name">React.js</div>
-                            <div class="skill-bar">
-                                <div class="skill-level" style="width: 80%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-name">Django</div>
-                            <div class="skill-bar">
-                                <div class="skill-level" style="width: 80%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-name">Kotlin</div>
-                            <div class="skill-bar">
-                                <div class="skill-level" style="width: 65%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-name">Node.js</div>
-                            <div class="skill-bar">
-                                <div class="skill-level" style="width: 65%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-name">Flutter</div>
-                            <div class="skill-bar">
-                                <div class="skill-level" style="width: 50%"></div>
-                            </div>
-                        </div>
-                    </div>
+                <div class="glass card skill-group reveal">
+                    <h3><i class="fas fa-database"></i> Databases &amp; Integrations</h3>
+                    <ul class="chips">
+                        <li>PostgreSQL</li><li>MySQL</li><li>Oracle DB</li><li>Supabase</li><li>RESTful APIs</li>
+                        <li>WebSockets</li><li>OIDC</li><li>SAML 2.0</li><li>SDKs</li><li>Data Migration</li>
+                    </ul>
                 </div>
-                
-                <div class="skill-category reveal">
-                    <h3>Cloud & DevOps</h3>
-                    <div class="skill-items">
-                        <div class="skill-item">
-                            <div class="skill-name">Okta Identity Engine (OIE)</div>
-                            <div class="skill-bar">
-                                <div class="skill-level" style="width: 85%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-name">Amazon Web Services (AWS)</div>
-                            <div class="skill-bar">
-                                <div class="skill-level" style="width: 70%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-name">Google Cloud (GCP)</div>
-                            <div class="skill-bar">
-                                <div class="skill-level" style="width: 55%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-name">Oracle Cloud Infrastructure (OCI)</div>
-                            <div class="skill-bar">
-                                <div class="skill-level" style="width: 45%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-name">REST APIs</div>
-                            <div class="skill-bar">
-                                <div class="skill-level" style="width: 85%"></div>
-                            </div>
-                        </div>
-                    </div>
+                <div class="glass card skill-group reveal">
+                    <h3><i class="fas fa-cloud"></i> AI, Cloud &amp; DevOps</h3>
+                    <ul class="chips">
+                        <li>AI Agents &amp; LLM Workflows</li><li>Claude AI</li><li>Gemini</li><li>AWS</li><li>GCP</li>
+                        <li>Azure</li><li>Docker</li><li>Git / GitHub</li><li>CI/CD (GitHub Actions)</li>
+                    </ul>
+                </div>
+                <div class="glass card skill-group reveal">
+                    <h3><i class="fas fa-screwdriver-wrench"></i> Tools</h3>
+                    <ul class="chips">
+                        <li>ServiceNow</li><li>Salesforce</li><li>JIRA</li><li>Postman</li><li>ETL / Data Pipelines</li>
+                        <li>Splunk</li><li>Jest</li><li>Automated Testing</li><li>Agile / SCRUM</li><li>Slack</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="glass card cert reveal">
+                <i class="fas fa-certificate"></i>
+                <div>
+                    <h3>Okta Certified Professional</h3>
+                    <p>Valid through Dec 2027</p>
                 </div>
             </div>
         </section>
 
-        <!-- Education Section -->
-        <section id="education" class="education">
+        <!-- Education -->
+        <section id="education">
             <h2 class="section-title">Education</h2>
-
-            <div class="education-item reveal">
-                <h3>Bachelor in Computer Science</h3>
-                <h4>Tecnologico De Monterrey, Mexico</h4>
-                <p class="education-date">Aug 2020 - Jun 2024</p>
-                <p>GPA: 3.7 / 4.0</p>
-                <ul>
-                    <li>Recognition for achieving outstanding GPA during one semester (Aug - Dec 2022)</li>
-                </ul>
-                <p>Relevant coursework: </p>
-                <ul>
-                    <li>Data Structures and Sorting Algorithms, Analysis and Design of Advanced Algorithms, Object Oriented Programming, Programming with Web Technologies, Mobile App Development, Cloud Architecture.</li>
-                </ul>
+            <div class="grid-2">
+                <article class="glass card reveal">
+                    <header class="item-head">
+                        <div>
+                            <h3>B.S. in Computer Science</h3>
+                            <p class="org">Tecnológico de Monterrey · Mexico</p>
+                        </div>
+                        <span class="date-pill">Graduated Jun 2024</span>
+                    </header>
+                    <p><strong>GPA 3.8 / 4.0</strong></p>
+                    <ul>
+                        <li>Recognition for outstanding GPA (Aug – Dec 2022).</li>
+                        <li>Relevant coursework: Data Structures and Algorithms, Analysis and Design of Advanced Algorithms, Object-Oriented Programming, Web Technologies, Mobile App Development, Cloud Architecture.</li>
+                    </ul>
+                </article>
+                <article class="glass card reveal">
+                    <header class="item-head">
+                        <div>
+                            <h3>International Exchange Program</h3>
+                            <p class="org">Universidad de los Andes · Bogotá, Colombia</p>
+                        </div>
+                        <span class="date-pill">Aug – Dec 2023</span>
+                    </header>
+                    <ul>
+                        <li>One-semester exchange in software engineering.</li>
+                        <li>Relevant coursework: Web Technologies, Mobile App Development, Cloud Architecture, Network Infrastructure.</li>
+                    </ul>
+                </article>
             </div>
-
-            <div class="education-item reveal">
-                <h3>Software Engineer Diploma</h3>
-                <h4>Universidad de los Andes, Colombia</h4>
-                <p class="education-date">Aug - Dec 2023</p>
-                <p>GPA: 3.7 / 4.0</p>
-                <ul>
-                    <li>International Exchange Program during one semester</li>
-                </ul>
-                <p>Relevant coursework: </p>
-                <ul>
-                    <li>Programming with Web Technologies, Mobile App Development, Cloud Architecture, Network Infrastructure.
-                </ul>
-            </div>
-
         </section>
 
-        <!-- Contact Section -->
-        <section id="contact" class="contact">
-            <h2 class="section-title">Contact Me</h2>
-            <div class="contact-content">
-                <div class="contact-info reveal">
-                    <div class="contact-item">
-                        <i class="fas fa-envelope"></i>
-                        <p>jcferrere1032@gmail.com</p>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fas fa-phone"></i>
-                        <p>+52 8332434893</p>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <p>Mexico</p>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fab fa-linkedin"></i>
-                        <p><a href="https://github.com/JuanFerrxr" target="_blank">Juan Carlos Ferrer Echeverria</a></p>
-                    </div>
+        <!-- Contact -->
+        <section id="contact">
+            <h2 class="section-title">Contact</h2>
+            <div class="grid-2 contact-grid">
+                <div class="glass card contact-info reveal">
+                    <a class="contact-item" href="mailto:jcferrere1032@gmail.com"><i class="fas fa-envelope"></i><span>jcferrere1032@gmail.com</span></a>
+                    <a class="contact-item" href="tel:+528332434893"><i class="fas fa-phone"></i><span>+52 833 243 4893</span></a>
+                    <a class="contact-item" href="https://www.linkedin.com/in/juan-carlos-ferrer/" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i><span>linkedin.com/in/juan-carlos-ferrer</span></a>
+                    <a class="contact-item" href="https://github.com/JuanFerrxr" target="_blank" rel="noopener"><i class="fab fa-github"></i><span>github.com/JuanFerrxr</span></a>
+                    <div class="contact-item"><i class="fas fa-location-dot"></i><span>Mexico</span></div>
                 </div>
-                
-                <form class="contact-form reveal">
+
+                <!-- Sin servidor: el formulario abre el correo de quien escribe con el mensaje listo -->
+                <form class="glass card contact-form reveal" novalidate>
                     <div class="form-group">
                         <label for="name">Name</label>
-                        <input type="text" id="name" name="name" required>
+                        <input type="text" id="name" name="name" autocomplete="name" required>
                     </div>
                     <div class="form-group">
                         <label for="email">Email</label>
-                        <input type="email" id="email" name="email" required>
+                        <input type="email" id="email" name="email" autocomplete="email" required>
                     </div>
                     <div class="form-group">
                         <label for="message">Message</label>
                         <textarea id="message" name="message" rows="5" required></textarea>
                     </div>
-                    <button type="submit" class="btn primary-btn">Send Message</button>
+                    <button type="submit" class="btn btn-primary">Send message</button>
+                    <p class="form-note" role="status"></p>
                 </form>
             </div>
         </section>
     </main>
 
     <footer>
-        <div class="footer-content">
-            <p>&copy; 2026 Juan Carlos Ferrer Echeverria.</p>
+        <div class="glass footer-bar">
+            <p>&copy; <span id="year">2026</span> Juan Carlos Ferrer Echeverria</p>
             <div class="social-links">
-                <a href="https://github.com/JuanFerrxr" target="_blank"><i class="fab fa-github"></i></a>
-                <a href="https://www.linkedin.com/in/juan-carlos-ferrer/" target="_blank"><i class="fab fa-linkedin"></i></a>
-                <a href="mailto:jcferrere1032@gmail.com"><i class="fas fa-envelope"></i></a>
+                <a href="https://github.com/JuanFerrxr" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/juan-carlos-ferrer/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="mailto:jcferrere1032@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
             </div>
         </div>
     </footer>
 
-    <script src="main.js"></script>
     <script src="theme.js"></script>
+    <script src="i18n.js"></script>
+    <script src="main.js"></script>
 </body>
 </html>

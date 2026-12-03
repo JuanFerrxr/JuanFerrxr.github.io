@@ -1,133 +1,72 @@
-/* Theme Variables */
+/* Tokens de color y vidrio. Claro por defecto; oscuro si el sistema lo pide o si se elige con el botón. */
 :root {
-    /* Light Theme (Default) */
-    --primary-color: #4E9735;
-    --secondary-color: #84cc6c;
-    --text-color: #333;
-    --light-text: #777;
-    --background: #fff;
-    --light-bg: #f8f9fa;
-    --border-color: #eaeaea;
-    --transition: all 0.3s ease;
-    --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-    --nav-text: #333; /* New variable for nav text */
+    --accent: #2f7d32;
+    --accent-strong: #1f6a24;
+    --accent-soft: rgba(47, 125, 50, 0.14);
+    --text: #10151c;
+    --text-muted: #4b5563;
+    --bg: #eef3f1;
+
+    /* Vidrio */
+    --glass-fill: rgba(255, 255, 255, 0.46);
+    --glass-fill-strong: rgba(255, 255, 255, 0.64);
+    --glass-border: rgba(255, 255, 255, 0.75);
+    --glass-edge: rgba(255, 255, 255, 0.95);
+    --glass-shadow: 0 10px 40px rgba(20, 40, 30, 0.12), 0 2px 6px rgba(20, 40, 30, 0.06);
+    --glass-tint: linear-gradient(135deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.12));
+    --glass-blur: 22px;
+    --glass-saturate: 180%;
+    --specular: rgba(255, 255, 255, 0.6);
+
+    /* Fondo */
+    --blob-1: #9fdcaa;
+    --blob-2: #b8e3c9;
+
+    --radius-lg: 28px;
+    --radius-md: 18px;
+    --radius-pill: 999px;
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    color-scheme: light;
 }
 
-/* Dark Theme */
-[data-theme="dark"] {
-    --primary-color: #67BF4A;
-    --secondary-color: #B3DFA4;
-    --text-color: #f0f0f0;
-    --light-text: #aaaaaa;
-    --background: #121212;
-    --light-bg: #1e1e1e;
-    --border-color: #2c2c2c;
-    --shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
-    --nav-text: #f0f0f0; /* Lighter color for nav text in dark mode */
+/* Oscuro: el sistema lo pide y nadie eligió claro a mano */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --accent: #6fd47a;
+        --accent-strong: #8be293;
+        --accent-soft: rgba(111, 212, 122, 0.16);
+        --text: #f2f5f7;
+        --text-muted: #a8b1bb;
+        --bg: #070a0e;
+        --glass-fill: rgba(28, 33, 40, 0.42);
+        --glass-fill-strong: rgba(30, 36, 44, 0.62);
+        --glass-border: rgba(255, 255, 255, 0.12);
+        --glass-edge: rgba(255, 255, 255, 0.28);
+        --glass-shadow: 0 12px 48px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.35);
+        --glass-tint: linear-gradient(135deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.02));
+        --specular: rgba(255, 255, 255, 0.12);
+        --blob-1: #1c5f37;
+        --blob-2: #164a3a;
+        color-scheme: dark;
+    }
 }
 
-/* Update navigation links to use the nav-text variable */
-.nav-links a {
-    text-decoration: none;
-    color: var(--nav-text); /* Updated to use the theme variable */
-    font-weight: 500;
-    transition: var(--transition);
-}
-
-/* Theme Toggle Button */
-.theme-switch-wrapper {
-    display: flex;
-    align-items: center;
-    margin-left: 1rem;
-}
-
-.theme-switch {
-    display: inline-block;
-    height: 24px;
-    position: relative;
-    width: 50px;
-}
-
-.theme-switch input {
-    display: none;
-}
-
-.slider {
-    background-color: #ccc;
-    bottom: 0;
-    cursor: pointer;
-    left: 0;
-    position: absolute;
-    right: 0;
-    top: 0;
-    transition: .4s;
-    border-radius: 34px;
-}
-
-.slider:before {
-    background-color: white;
-    bottom: 4px;
-    content: "";
-    height: 16px;
-    left: 4px;
-    position: absolute;
-    transition: .4s;
-    width: 16px;
-    border-radius: 50%;
-}
-
-input:checked + .slider {
-    background-color: var(--primary-color);
-}
-
-input:checked + .slider:before {
-    transform: translateX(26px);
-}
-
-.slider .sun, .slider .moon {
-    position: absolute;
-    width: 16px;
-    height: 16px;
-    font-size: 12px;
-    text-align: center;
-    line-height: 16px;
-}
-
-.slider .sun {
-    left: 4px;
-    top: 4px;
-    color: #f1c40f;
-    transition: .4s;
-    opacity: 1;
-}
-
-.slider .moon {
-    right: 4px;
-    top: 4px;
-    color: #0a0909;
-    transition: .4s;
-    opacity: 0;
-}
-
-input:checked + .slider .sun {
-    opacity: 0;
-}
-
-input:checked + .slider .moon {
-    opacity: 1;
-}
-
-/* Make sure the active nav link is visible in dark mode */
-.nav-links a.active {
-    color: var(--primary-color);
-}
-
-/* Ensure the navbar background has enough contrast in dark mode */
-[data-theme="dark"] header {
-    background-color: rgba(30, 30, 30, 0.95);
-}
-
-/* Add a subtle border to the nav in dark mode for better visibility */
-[data-theme="dark"] nav {
-    border-bottom: 1px solid var(--border-color);
+/* Oscuro elegido con el botón (mismos valores) */
+:root[data-theme="dark"] {
+    --accent: #6fd47a;
+    --accent-strong: #8be293;
+    --accent-soft: rgba(111, 212, 122, 0.16);
+    --text: #f2f5f7;
+    --text-muted: #a8b1bb;
+    --bg: #070a0e;
+    --glass-fill: rgba(28, 33, 40, 0.42);
+    --glass-fill-strong: rgba(30, 36, 44, 0.62);
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --glass-edge: rgba(255, 255, 255, 0.28);
+    --glass-shadow: 0 12px 48px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.35);
+    --glass-tint: linear-gradient(135deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.02));
+    --specular: rgba(255, 255, 255, 0.12);
+    --blob-1: #1c5f37;
+    --blob-2: #164a3a;
+    color-scheme: dark;
 }

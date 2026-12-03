@@ -1,28 +1,21 @@
-// Theme Switcher Functionality
-document.addEventListener('DOMContentLoaded', function() {
-    const toggleSwitch = document.querySelector('.theme-switch input[type="checkbox"]');
-    const currentTheme = localStorage.getItem('theme');
-    
-    // Check if theme is stored in localStorage
-    if (currentTheme) {
-        document.documentElement.setAttribute('data-theme', currentTheme);
-        
-        if (currentTheme === 'dark') {
-            toggleSwitch.checked = true;
-        }
+// Tema claro/oscuro. Sin elección guardada, sigue al sistema; el botón alterna y lo recuerda.
+(function () {
+    const root = document.documentElement;
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+
+    const actual = () => root.getAttribute('data-theme') || (media.matches ? 'dark' : 'light');
+
+    function guardar(tema) {
+        try { localStorage.setItem('theme', tema); } catch (e) { /* modo privado: no pasa nada */ }
     }
-    
-    // Switch theme function
-    function switchTheme(e) {
-        if (e.target.checked) {
-            document.documentElement.setAttribute('data-theme', 'dark');
-            localStorage.setItem('theme', 'dark');
-        } else {
-            document.documentElement.setAttribute('data-theme', 'light');
-            localStorage.setItem('theme', 'light');
-        }
-    }
-    
-    // Event listener for theme switch
-    toggleSwitch.addEventListener('change', switchTheme, false);
-});
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const boton = document.querySelector('.theme-toggle');
+        if (!boton) return;
+        boton.addEventListener('click', () => {
+            const nuevo = actual() === 'dark' ? 'light' : 'dark';
+            root.setAttribute('data-theme', nuevo);
+            guardar(nuevo);
+        });
+    });
+})();

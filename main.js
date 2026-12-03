@@ -1,259 +1,87 @@
-document.addEventListener('DOMContentLoaded', function() {
-    // Mobile Navigation
+document.addEventListener('DOMContentLoaded', () => {
+    // ---------- Menú en teléfono ----------
     const burger = document.querySelector('.burger');
     const nav = document.querySelector('.nav-links');
-    const navLinks = document.querySelectorAll('.nav-links li');
-    
+    const cerrarMenu = () => { nav.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); };
     burger.addEventListener('click', () => {
-        // Toggle Nav
-        nav.classList.toggle('nav-active');
-        
-        // Animate Links
-        navLinks.forEach((link, index) => {
-            if (link.style.animation) {
-                link.style.animation = '';
-            } else {
-                link.style.animation = `navLinkFade 0.5s ease forwards ${index / 7 + 0.3}s`;
-            }
-        });
-        
-        // Burger Animation
-        burger.classList.toggle('toggle');
+        const abierto = nav.classList.toggle('open');
+        burger.setAttribute('aria-expanded', String(abierto));
     });
-    
-    // Smooth Scrolling for Navigation Links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
-            e.preventDefault();
-            
-            // Close mobile menu if open
-            if (nav.classList.contains('nav-active')) {
-                nav.classList.remove('nav-active');
-                burger.classList.remove('toggle');
-                navLinks.forEach(link => {
-                    link.style.animation = '';
-                });
-            }
-            
-            const targetId = this.getAttribute('href');
-            const targetSection = document.querySelector(targetId);
-            
-            window.scrollTo({
-                top: targetSection.offsetTop - 70, // Account for fixed header
-                behavior: 'smooth'
-            });
-        });
+    nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', cerrarMenu));
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.nav-bar')) cerrarMenu();
     });
-    
-    // Reveal Elements on Scroll
-    const revealElements = document.querySelectorAll('.reveal');
-    
-    function checkReveal() {
-        const triggerBottom = window.innerHeight * 0.8;
-        
-        revealElements.forEach(element => {
-            const elementTop = element.getBoundingClientRect().top;
-            
-            if (elementTop < triggerBottom) {
-                element.classList.add('active');
-            }
-        });
-    }
-    
-    window.addEventListener('scroll', checkReveal);
-    checkReveal(); // Check on initial load
-    
-    // Animate Skill Bars
-    const skillSections = document.querySelectorAll('.skills');
-    
-    function animateSkillBars() {
-        skillSections.forEach(section => {
-            const sectionTop = section.getBoundingClientRect().top;
-            const triggerBottom = window.innerHeight * 0.8;
-            
-            if (sectionTop < triggerBottom) {
-                const skillBars = section.querySelectorAll('.skill-level');
-                skillBars.forEach(bar => {
-                    const width = bar.style.width;
-                    bar.style.width = '0';
-                    setTimeout(() => {
-                        bar.style.width = width;
-                    }, 200);
-                });
-            }
-        });
-    }
-    
-    //window.addEventListener('scroll', animateSkillBars);
-    
-    // Form Submission
-    const contactForm = document.querySelector('.contact-form');
-    
-    if (contactForm) {
-        contactForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            // Here you would typically handle form submission with AJAX
-            // For now, we'll just show a success message
-            const formGroups = contactForm.querySelectorAll('.form-group');
-            formGroups.forEach(group => {
-                group.style.display = 'none';
-            });
-            
-            const submitButton = contactForm.querySelector('button[type="submit"]');
-            submitButton.style.display = 'none';
-            
-            const successMessage = document.createElement('div');
-            successMessage.classList.add('success-message');
-            successMessage.innerHTML = `
-                <i class="fas fa-check-circle"></i>
-                <h3>Message Sent!</h3>
-                <p>Thank you for reaching out. I'll get back to you soon.</p>
-            `;
-            
-            contactForm.appendChild(successMessage);
-            
-            // Reset form after delay
-            setTimeout(() => {
-                contactForm.reset();
-                successMessage.remove();
-                formGroups.forEach(group => {
-                    group.style.display = 'block';
-                });
-                submitButton.style.display = 'block';
-            }, 5000);
-        });
-    }
-    
-    // Animated Navigation Highlight on Scroll
-    const sections = document.querySelectorAll('section');
-    const navItems = document.querySelectorAll('.nav-links a');
-    
-    function highlightNavigation() {
-        let current = '';
-        
-        sections.forEach(section => {
-            const sectionTop = section.offsetTop;
-            const sectionHeight = section.clientHeight;
-            
-            if (window.scrollY >= sectionTop - 150) {
-                current = section.getAttribute('id');
-            }
-        });
-        
-        navItems.forEach(item => {
-            item.classList.remove('active');
-            if (item.getAttribute('href') === `#${current}`) {
-                item.classList.add('active');
-            }
-        });
-    }
-    
-    window.addEventListener('scroll', highlightNavigation);
-    
-    // Typed.js-like effect for the hero subtitle
-    const heroSubtitle = document.querySelector('.hero h2');
-    
-    if (heroSubtitle) {
-        const text = heroSubtitle.textContent;
-        heroSubtitle.textContent = '';
-        heroSubtitle.classList.add('typing');
-        
-        let i = 0;
-        function typeWriter() {
-            if (i < text.length) {
-                heroSubtitle.textContent += text.charAt(i);
-                i++;
-                setTimeout(typeWriter, 100);
-            }
-        }
-        
-        // Start typing animation after a short delay
-        setTimeout(typeWriter, 1000);
-    }
-    
-    // Particle Background Effect for Hero Section 
-    
-    const hero = document.querySelector('.hero');
-    
-    if (hero) {
-        // Create and append canvas element
-        const canvas = document.createElement('canvas');
-        canvas.classList.add('particles-canvas');
-        canvas.style.position = 'absolute';
-        canvas.style.top = '0';
-        canvas.style.left = '0';
-        canvas.style.width = '100%';
-        canvas.style.height = '100%';
-        canvas.style.zIndex = '1';
-        hero.style.position = 'relative';
-        hero.insertBefore(canvas, hero.firstChild);
-        
-        const heroContent = document.querySelector('.hero-content');
-        heroContent.style.zIndex = '2';
-        heroContent.style.position = 'relative';
-        
-        // Set canvas size
-        canvas.width = hero.offsetWidth;
-        canvas.height = hero.offsetHeight;
-        
-        // Initialize particles
-        const ctx = canvas.getContext('2d');
-        const particles = [];
-        const particleCount = 200;
-        
-        // Create particles
-        for (let i = 0; i < particleCount; i++) {
-            particles.push({
-                x: Math.random() * canvas.width,
-                y: Math.random() * canvas.height,
-                radius: Math.random() * 3 + 1,
-                speedX: Math.random() * 1 - 0.5,
-                speedY: Math.random() * 1 - 0.5,
-                color: `rgba(132, 204, 108, ${Math.random() * 0.5 + 0.1})`
-            });
-        }
-        
-        // Animation loop
-        function animate() {
-            requestAnimationFrame(animate);
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            
-            particles.forEach(particle => {
-                // Draw particle
-                ctx.beginPath();
-                ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
-                ctx.fillStyle = particle.color;
-                ctx.fill();
-                
-                // Update position
-                particle.x += particle.speedX;
-                particle.y += particle.speedY;
-                
-                // Boundary check
-                if (particle.x < 0 || particle.x > canvas.width) {
-                    particle.speedX = -particle.speedX;
-                }
-                
-                if (particle.y < 0 || particle.y > canvas.height) {
-                    particle.speedY = -particle.speedY;
+
+    // ---------- Aparición al hacer scroll ----------
+    const reveals = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entradas) => {
+            entradas.forEach((en) => {
+                if (en.isIntersecting) {
+                    en.target.classList.add('visible');
+                    io.unobserve(en.target);
                 }
             });
-        }
-        
-        // Start animation
-        animate();
-        
-        // Resize canvas on window resize
-        window.addEventListener('resize', () => {
-            canvas.width = hero.offsetWidth;
-            canvas.height = hero.offsetHeight;
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        reveals.forEach((el) => io.observe(el));
+    } else {
+        reveals.forEach((el) => el.classList.add('visible'));
+    }
+
+    // ---------- Sección activa en la navegación ----------
+    const enlaces = [...document.querySelectorAll('.nav-links a')];
+    const secciones = enlaces.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    function marcarActiva() {
+        let actual = null;
+        for (const s of secciones) if (s.getBoundingClientRect().top <= 140) actual = s.id;
+        enlaces.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#${actual}`));
+    }
+    window.addEventListener('scroll', marcarActiva, { passive: true });
+    marcarActiva();
+
+    // ---------- Brillo del vidrio que sigue al cursor ----------
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        document.querySelectorAll('.glass').forEach((el) => {
+            el.addEventListener('pointermove', (e) => {
+                const r = el.getBoundingClientRect();
+                el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+                el.style.setProperty('--my', `${e.clientY - r.top}px`);
+            });
         });
     }
-    
-    
-    // Add class to body when page is loaded
-    setTimeout(() => {
-        document.body.classList.add('loaded');
-    }, 500);
+
+    // ---------- Formulario: abre el correo con el mensaje listo ----------
+    // El sitio no tiene servidor, así que en lugar de fingir que "se envió", se abre la app de correo.
+    // Textos en el idioma elegido (i18n.js); si no cargó, en inglés
+    const EN = {
+        formError: 'Please fill in your name, a valid email and a message.',
+        formOk: "Your email app should open with the message ready. If it doesn't, write to jcferrere1032@gmail.com.",
+        subject: 'Portfolio contact from',
+    };
+    const t = (k) => (window.i18n && window.i18n.t(k)) || EN[k];
+    const form = document.querySelector('.contact-form');
+    const nota = form && form.querySelector('.form-note');
+    if (form) {
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const campos = form.elements;
+            const nombre = campos.namedItem('name').value.trim();
+            const correo = campos.namedItem('email').value.trim();
+            const mensaje = campos.namedItem('message').value.trim();
+            if (!nombre || !mensaje || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) {
+                nota.textContent = t('formError');
+                nota.classList.add('error');
+                return;
+            }
+            nota.classList.remove('error');
+            const asunto = encodeURIComponent(`${t('subject')} ${nombre}`);
+            const cuerpo = encodeURIComponent(`${mensaje}\n\n${nombre}\n${correo}`);
+            window.location.href = `mailto:jcferrere1032@gmail.com?subject=${asunto}&body=${cuerpo}`;
+            nota.textContent = t('formOk');
+        });
+    }
+
+    // ---------- Año del pie ----------
+    const year = document.getElementById('year');
+    if (year) year.textContent = String(new Date().getFullYear());
 });
